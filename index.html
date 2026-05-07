@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>ARBITER Africa Risk Intelligence — Coherence-Ranked Regional Signals</title>
+<meta name="description" content="Coherence-ranked regional risk intelligence across the Sahel, Horn of Africa, and the Copper Belt. Perspective shifting, sub-state actor ranking, and absence detection. Built for analysts at DefSEC Analytics Africa and field-ready risk teams." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,0,600;9..144,1,300;9..144,1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050707;
+  --bg-2: #07100f;
+  --panel: #0a1413;
+  --panel-2: #0d1816;
+  --panel-3: #101e1b;
+  --ink: #edf2ea;
+  --ink-2: #d6dcd2;
+  --muted: #8a948a;
+  --faint: #5a6460;
+  --line: #1c2925;
+  --line-2: #2a3a35;
+  --line-3: #3a4d46;
+  --gold: #c08b35;
+  --gold-2: #e5b15d;
+  --gold-3: #f4d28a;
+  --red: #c04432;
+  --red-2: #dc4a32;
+  --orange: #d97a29;
+  --amber: #d9a029;
+  --green: #6a9d63;
+  --teal: #4d9f8a;
+  --teal-2: #6dbfa6;
+  --violet: #8b6dbf;
+  --slate: #6d8bbf;
+  --mono: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+  --serif: 'Fraunces', Georgia, serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 80% -10%, rgba(192,139,53,0.08), transparent 40%),
+    radial-gradient(ellipse at -10% 110%, rgba(74,154,138,0.06), transparent 50%),
+    var(--bg);
+}
+
+button, textarea, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+a { color: inherit; text-decoration: none; }
+
+.shell {
+  max-width: 1720px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+}
+
+/* ============ TOP BAR ============ */
+.topbar {
+  height: 64px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: rgba(5,7,7,0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+
+.mark { width: 32px; height: 32px; position: relative; flex-shrink: 0; }
+.mark svg { width: 100%; height: 100%; display: block; }
+
+.brand-text { line-height: 1; }
+.brand-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.brand-sub {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  margin-top: 4px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.endpoint-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgba(13,24,22,0.6);
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.classification {
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+  padding: 5px 24px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--faint);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ============ MODE TABS ============ */
+.mode-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mode-tabs::-webkit-scrollbar { display: none; }
+.mode-tab {
+  padding: 14px 22px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.mode-tab:hover { color: var(--ink-2); }
+.mode-tab.active {
+  color: var(--gold-2);
+  border-bottom-color: var(--gold);
+}
+.mode-tab .tab-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gold);
+  opacity: 0.7;
+}
+.mode-tab.active .tab-num { opacity: 1; }
+
+/* ============ HERO ============ */
+.hero {
+  padding: 48px 28px 32px;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+  gap: 40px;
+  align-items: end;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 28px;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+.kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  margin-bottom: 22px;
+  padding-top: 12px;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(36px, 4.8vw, 64px);
+  line-height: 1.0;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  max-width: 880px;
+  margin-bottom: 18px;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold-2);
+}
+.hero-lede {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 640px;
+}
+.hero-card {
+  border: 1px solid var(--line-2);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  padding: 22px;
+  border-radius: 4px;
+  position: relative;
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 32px; height: 1px;
+  background: var(--gold);
+}
+.hero-card-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  margin-bottom: 12px;
+}
+.hero-card h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.hero-card p {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.spec-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.spec-cell {
+  background: var(--panel);
+  padding: 11px 12px;
+}
+.spec-cell b {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.spec-cell span {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ============ MODE PANES ============ */
+.mode-pane { display: none; }
+.mode-pane.active { display: block; }
+
+/* ============ CONSOLE LAYOUT ============ */
+.console {
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr) 380px;
+  gap: 0;
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+}
+.col + .col { border-left: 1px solid var(--line); }
+.col-head {
+  height: 56px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-2);
+  flex-shrink: 0;
+}
+.col-head-l { display: flex; align-items: baseline; gap: 14px; }
+.col-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--gold);
+  line-height: 1;
+}
+.col-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 600;
+}
+.col-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--faint);
+  margin-top: 3px;
+  letter-spacing: 0.04em;
+}
+.col-body {
+  padding: 22px 20px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ============ CONFIGURE PANEL ============ */
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 22px;
+}
+.region-btn {
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  padding: 12px 14px;
+  border-radius: 3px;
+  text-align: left;
+  transition: all 0.15s ease;
+  position: relative;
+}
+.region-btn:hover {
+  border-color: var(--line-3);
+  background: var(--panel-2);
+}
+.region-btn.active {
+  border-color: var(--gold);
+  background: rgba(192, 139, 53, 0.06);
+}
+.region-btn.active::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 2px; height: 100%;
+  background: var(--gold);
+}
+.region-btn b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.region-btn span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+  line-height: 1.4;
+}
+.region-btn.active b { color: var(--gold-2); }
+
+.field-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  margin-bottom: 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.field-label .meta {
+  color: var(--faint);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+textarea {
+  width: 100%;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  color: var(--ink);
+  border-radius: 3px;
+  padding: 12px 13px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.15s ease;
+}
+textarea:focus { border-color: var(--gold); }
+.field-block { margin-bottom: 22px; }
+.field-hint {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--faint);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  color: var(--ink-2);
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn:hover {
+  border-color: var(--line-3);
+  background: var(--panel-2);
+  color: var(--ink);
+}
+.btn.primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0a0a0a;
+  font-weight: 700;
+}
+.btn.primary:hover { background: var(--gold-2); border-color: var(--gold-2); }
+.btn.ghost { background: transparent; color: var(--muted); }
+
+/* ============ ACTOR CHIPS ============ */
+.actor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  margin-bottom: 18px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.actor-chip {
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  padding: 9px 11px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-align: left;
+  color: var(--ink-2);
+  transition: all 0.15s ease;
+  letter-spacing: 0.02em;
+  position: relative;
+}
+.actor-chip:hover {
+  border-color: var(--line-3);
+  background: var(--panel-2);
+}
+.actor-chip.active {
+  border-color: var(--gold);
+  background: rgba(192, 139, 53, 0.08);
+  color: var(--gold-2);
+}
+.actor-chip .chip-tag {
+  display: block;
+  font-size: 8px;
+  color: var(--faint);
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+
+/* ============ RESULTS PANEL ============ */
+.result-status {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.result-status .dot { width: 5px; height: 5px; }
+
+.results-empty {
+  border: 1px dashed var(--line-2);
+  border-radius: 3px;
+  padding: 50px 24px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--faint);
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+}
+.results-empty b {
+  display: block;
+  color: var(--ink-2);
+  font-size: 13px;
+  margin-bottom: 10px;
+  letter-spacing: 0.06em;
+}
+
+.result-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 96px;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.result-row:first-child { padding-top: 6px; }
+.result-row:last-child { border-bottom: none; }
+.rank-cell {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 38px;
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.result-row:first-child .rank-cell { color: var(--red-2); }
+.result-row:nth-child(2) .rank-cell { color: var(--orange); }
+.result-row:nth-child(3) .rank-cell { color: var(--amber); }
+
+.candidate-name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  margin-bottom: 6px;
+}
+.candidate-detail {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+.candidate-bar {
+  height: 2px;
+  background: rgba(255,255,255,0.04);
+  margin-top: 10px;
+  overflow: hidden;
+}
+.candidate-fill {
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  transition: width 0.6s cubic-bezier(.22,.84,.32,1);
+}
+.result-row:first-child .candidate-fill { background: var(--red-2); }
+.result-row:nth-child(2) .candidate-fill { background: var(--orange); }
+.result-row:nth-child(3) .candidate-fill { background: var(--amber); }
+
+.score-cell {
+  text-align: right;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--ink);
+  letter-spacing: 0;
+  line-height: 1;
+  padding-top: 6px;
+}
+.score-cell .score-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 500;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ============ PERSPECTIVE GRID ============ */
+.perspective-grid {
+  display: grid;
+  gap: 12px;
+}
+.perspective-row {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 14px 16px;
+  border-radius: 3px;
+}
+.perspective-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.perspective-actor {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--gold-2);
+  letter-spacing: -0.005em;
+}
+.perspective-doctrine {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+  text-align: right;
+  max-width: 60%;
+}
+.perspective-axis {
+  display: grid;
+  grid-template-columns: 1fr 60px;
+  gap: 12px;
+  align-items: center;
+  padding: 5px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.perspective-axis .axis-label {
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.perspective-axis .axis-bar {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.04);
+  margin-left: 8px;
+  overflow: hidden;
+}
+.perspective-axis .axis-fill {
+  height: 100%;
+  background: var(--teal);
+  transition: width 0.6s cubic-bezier(.22,.84,.32,1);
+}
+.perspective-axis.top .axis-fill { background: var(--gold); }
+.perspective-axis .axis-score {
+  font-weight: 600;
+  text-align: right;
+  color: var(--ink);
+}
+.perspective-axis.top .axis-score { color: var(--gold-2); }
+
+.divergence-banner {
+  border: 1px solid var(--line-2);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  padding: 18px 20px;
+  border-radius: 3px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.divergence-banner .badge {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 32px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.divergence-banner.stable .badge { color: var(--green); }
+.divergence-banner.elevated .badge { color: var(--amber); }
+.divergence-banner.critical .badge { color: var(--red-2); }
+.divergence-banner .divergence-text {}
+.divergence-banner h3 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.divergence-banner p {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.divergence-banner .gap-num {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--gold-2);
+}
+
+/* ============ MAP / BRIEF PANEL ============ */
+.map-frame {
+  position: relative;
+  height: 290px;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  background: #050b0a;
+  flex-shrink: 0;
+}
+.map-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+  filter: contrast(1.05) saturate(0.95);
+}
+.map-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 60%, rgba(5,7,7,0.6) 100%),
+    radial-gradient(circle at 65% 45%, transparent 30%, rgba(0,0,0,0.4) 100%);
+  pointer-events: none;
+}
+.map-overlay {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 2;
+}
+.map-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  font-weight: 600;
+}
+.map-coord {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+}
+.map-caption {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  right: 16px;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.brief { padding: 22px 20px; }
+.brief-block { margin-bottom: 22px; }
+.brief-block:last-child { margin-bottom: 0; }
+.brief h3 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  margin-bottom: 11px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+.brief p {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+.brief p:last-child { margin-bottom: 0; }
+.brief ul { list-style: none; padding: 0; }
+.brief li {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  padding: 6px 0 6px 16px;
+  position: relative;
+  border-bottom: 1px dashed var(--line);
+}
+.brief li:last-child { border-bottom: none; }
+.brief li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+
+.console-log {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.console-log .log-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ============ FOOTER ============ */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 28px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  background: var(--bg-2);
+}
+.footer-block {}
+.footer-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.footer-text {
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.footer-text strong { color: var(--ink); font-weight: 600; }
+
+/* ============ TOAST ============ */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-3);
+  border-radius: 3px;
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 100;
+  max-width: 320px;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-right: 9px;
+  vertical-align: middle;
+}
+
+.loading-bar {
+  height: 1px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+  margin-top: 14px;
+}
+.loading-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: scanning 1.4s ease-in-out infinite;
+}
+@keyframes scanning {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1280px) {
+  .console { grid-template-columns: 380px minmax(0, 1fr) 340px; }
+}
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: 1fr; }
+  .console { grid-template-columns: 1fr; }
+  .col + .col { border-left: none; border-top: 1px solid var(--line); }
+  .map-frame { height: 360px; }
+  .footer { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .topbar { padding: 0 14px; }
+  .hero { padding: 36px 16px 24px; }
+  .col-body { padding: 18px 14px; }
+  .topbar-right { display: none; }
+  .footer { grid-template-columns: 1fr; padding: 20px 16px; }
+  .region-grid { grid-template-columns: 1fr; }
+  .actor-grid { grid-template-columns: 1fr; max-height: 220px; }
+  .actions { flex-direction: column; }
+  .actions .btn { width: 100%; justify-content: center; }
+  .result-row { grid-template-columns: 36px minmax(0, 1fr) 70px; gap: 12px; }
+  .rank-cell { font-size: 28px; }
+  .candidate-name { font-size: 14px; }
+  .mode-tab { padding: 12px 14px; font-size: 9px; }
+  .divergence-banner { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 26 L16 5 L27 26 Z" fill="none" stroke="#c08b35" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M11 22 L16 12 L21 22" fill="none" stroke="#e5b15d" stroke-width="1.5"/>
+          <circle cx="16" cy="17" r="1.4" fill="#e5b15d"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">Arbiter</div>
+        <div class="brand-sub">Africa Risk Intelligence</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="endpoint-pill"><span class="dot"></span> public endpoint live</span>
+      <span id="clock">UTC —</span>
+    </div>
+  </header>
+
+  <div class="classification">
+    <span>Public · Coherence-Ranked Regional Signal Intelligence</span>
+    <span>v0.2 · Pilot Build for DefSEC Analytics Africa</span>
+  </div>
+
+  <!-- MODE TABS -->
+  <nav class="mode-tabs" id="modeTabs">
+    <button class="mode-tab active" data-pane="rank">
+      <span class="tab-num">i</span>
+      <span>Coherence Ranking</span>
+    </button>
+    <button class="mode-tab" data-pane="perspective">
+      <span class="tab-num">ii</span>
+      <span>Perspective Shift</span>
+    </button>
+    <button class="mode-tab" data-pane="actors">
+      <span class="tab-num">iii</span>
+      <span>Sub-State Actors</span>
+    </button>
+    <button class="mode-tab" data-pane="silence">
+      <span class="tab-num">iv</span>
+      <span>Silence Query</span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="kicker" id="hero-kicker">A Coherence Layer for Open-Source Africa Risk</div>
+      <h1 id="hero-title">Rank what deserves <em>analyst attention</em>, before reading the report.</h1>
+      <p class="hero-lede" id="hero-lede">
+        ARBITER does not predict outcomes. It does not replace ground-truth sources. It ranks how coherently each candidate signal, scenario, or sector risk fits the question being asked — so analysts spend their hours on the highest-priority ten, not the bottom four hundred.
+      </p>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label" id="hero-card-label">Pilot · Sahel · Horn · Copper Belt</div>
+      <h2 id="hero-card-title">Three live corpora. One coherence engine.</h2>
+      <p id="hero-card-body">
+        Pre-loaded with realistic Sahel OSINT signals, Horn of Africa escalation scenarios, and Copper Belt investment-risk vectors. Edit the query, paste your own corpus, run coherence ranking through the public ARBITER endpoint.
+      </p>
+      <div class="spec-row">
+        <div class="spec-cell"><b>72D</b><span>Geometry</span></div>
+        <div class="spec-cell"><b>26 MB</b><span>Engine</span></div>
+        <div class="spec-cell"><b>CPU</b><span>Air-Gap Capable</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================== -->
+  <!-- PANE 1: COHERENCE RANKING (existing console)                  -->
+  <!-- ============================================================== -->
+  <main class="mode-pane active" id="pane-rank">
+    <div class="console">
+
+      <section class="col">
+        <header class="col-head">
+          <div class="col-head-l">
+            <span class="col-num">i</span>
+            <div>
+              <div class="col-title">Configure</div>
+              <div class="col-sub">Region · Query · Candidates</div>
+            </div>
+          </div>
+        </header>
+        <div class="col-body">
+
+          <div class="region-grid">
+            <button class="region-btn active" data-mode="sahel" onclick="loadRankMode('sahel')">
+              <b>Sahel Signals</b>
+              <span>Mali · Burkina · Niger · Chad</span>
+            </button>
+            <button class="region-btn" data-mode="horn" onclick="loadRankMode('horn')">
+              <b>Horn Scenarios</b>
+              <span>Sudan · Ethiopia · Somalia</span>
+            </button>
+            <button class="region-btn" data-mode="copper" onclick="loadRankMode('copper')">
+              <b>Copper Belt Risk</b>
+              <span>DRC · Zambia investment</span>
+            </button>
+            <button class="region-btn" data-mode="custom" onclick="loadRankMode('custom')">
+              <b>Custom</b>
+              <span>Paste your own corpus</span>
+            </button>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>Query</span>
+              <span class="meta" id="qmeta">— chars</span>
+            </div>
+            <textarea id="query" placeholder="Frame the analyst question." style="min-height: 72px"></textarea>
+            <div class="field-hint">
+              Best results frame around <em>indicators</em> of the desired outcome with orthogonal vocabulary across candidates.
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>Candidates</span>
+              <span class="meta" id="cmeta">0 lines</span>
+            </div>
+            <textarea id="candidates" placeholder="One candidate per line." style="min-height: 280px; font-size: 11px"></textarea>
+            <div class="field-hint">
+              Each line scored independently. Use ` — ` (em dash, space-padded) between headline and detail.
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" onclick="runRank()">Run Coherence Ranking</button>
+            <button class="btn" onclick="copyCurl('rank')">Copy curl</button>
+            <button class="btn ghost" onclick="downloadCSV()">Export CSV</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="col">
+        <header class="col-head">
+          <div class="col-head-l">
+            <span class="col-num">ii</span>
+            <div>
+              <div class="col-title">Coherence Ranking</div>
+              <div class="col-sub">Ordered by ARBITER score</div>
+            </div>
+          </div>
+          <div class="result-status" id="status">
+            <span class="dot" style="background: var(--faint); box-shadow: none; animation: none;"></span>
+            <span>idle</span>
+          </div>
+        </header>
+        <div class="col-body">
+          <div id="results">
+            <div class="results-empty">
+              <b>Ready.</b>
+              Choose a region preset, or paste your own corpus, then run coherence ranking.
+            </div>
+          </div>
+          <div class="console-log" id="log">
+            <div class="log-header">
+              <span>Endpoint Log</span>
+              <span>POST · public/compare</span>
+            </div>
+            <div id="log-body">api.arbiter.traut.ai/public/compare · awaiting query</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="col">
+        <div class="map-frame">
+          <div class="map-overlay">
+            <span class="map-label">Signal Surface</span>
+            <span class="map-coord" id="map-coord">15°N · 5°W</span>
+          </div>
+          <img src="africa-map.png" alt="Africa risk intelligence coherence-ranked regional signal map">
+          <div class="map-caption" id="map-caption">Mali · Burkina Faso · Niger · Chad · Mauritania</div>
+        </div>
+        <div class="brief">
+          <div class="brief-block">
+            <h3>Active Region</h3>
+            <p id="active-summary">
+              <strong style="color: var(--ink);">Sahel.</strong> Mali, Burkina Faso, Niger, Chad, Mauritania. Multi-actor conflict environment with competing jihadist groups, ethnic militias, military regimes, and external power competition.
+            </p>
+          </div>
+          <div class="brief-block">
+            <h3>What This Proves</h3>
+            <ul>
+              <li>Coherence ranking turns a pile of signals into a priority order.</li>
+              <li>Same engine, same API — different domains, different corpora.</li>
+              <li>Air-gap capable for sovereign and government deployment.</li>
+              <li>Triage layer for analysts, not a replacement for them.</li>
+            </ul>
+          </div>
+          <div class="brief-block">
+            <h3>Boundary</h3>
+            <p>ARBITER ranks geometric coherence. It does not predict outcomes, verify sources, or render operational decisions. The analyst remains accountable.</p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ============================================================== -->
+  <!-- PANE 2: PERSPECTIVE SHIFT                                     -->
+  <!-- ============================================================== -->
+  <main class="mode-pane" id="pane-perspective">
+    <div class="console">
+
+      <section class="col">
+        <header class="col-head">
+          <div class="col-head-l">
+            <span class="col-num">i</span>
+            <div>
+              <div class="col-title">Configure</div>
+              <div class="col-sub">Situation · Actors · Frames</div>
+            </div>
+          </div>
+        </header>
+        <div class="col-body">
+
+          <div class="region-grid">
+            <button class="region-btn active" data-scenario="sahel-coup" onclick="loadPerspectiveScenario('sahel-coup')">
+              <b>Sahel Realignment</b>
+              <span>Junta governments · Wagner-AFRICOM</span>
+            </button>
+            <button class="region-btn" data-scenario="sudan-rsf" onclick="loadPerspectiveScenario('sudan-rsf')">
+              <b>Sudan / RSF</b>
+              <span>Civil war · external patrons</span>
+            </button>
+            <button class="region-btn" data-scenario="red-sea" onclick="loadPerspectiveScenario('red-sea')">
+              <b>Red Sea Corridor</b>
+              <span>Bab el-Mandeb · Houthi · Eritrea</span>
+            </button>
+            <button class="region-btn" data-scenario="copper-corridor" onclick="loadPerspectiveScenario('copper-corridor')">
+              <b>Lobito Corridor</b>
+              <span>Critical minerals · DRC-Angola rail</span>
+            </button>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>Situation</span>
+              <span class="meta" id="sit-meta">— chars</span>
+            </div>
+            <textarea id="situation" style="min-height: 96px"></textarea>
+            <div class="field-hint">
+              Vocabulary-neutral description of the situation. Avoid policy language that pulls every actor toward one frame.
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>External Actors</span>
+              <span class="meta" id="actor-meta">0 selected</span>
+            </div>
+            <div class="actor-grid" id="actor-grid"></div>
+            <div class="field-hint">
+              Each actor's doctrine prefix is fused with the situation. Same five orthogonal frames are scored against each lens.
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" onclick="runPerspective()">Run Perspective Shift</button>
+            <button class="btn" onclick="copyCurl('perspective')">Copy curl</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="col">
+        <header class="col-head">
+          <div class="col-head-l">
+            <span class="col-num">ii</span>
+            <div>
+              <div class="col-title">Perspective Output</div>
+              <div class="col-sub">Per-actor coherence across five orthogonal frames</div>
+            </div>
+          </div>
+          <div class="result-status" id="persp-status">
+            <span class="dot" style="background: var(--faint); box-shadow: none; animation: none;"></span>
+            <span>idle</span>
+          </div>
+        </header>
+        <div class="col-body">
+          <div id="persp-results">
+            <div class="results-empty">
+              <b>Same situation. Different lenses.</b>
+              Each actor reads the situation through their own doctrine. Divergence detection flags when external powers disagree maximally on what the situation <em>is</em>.
+            </div>
+          </div>
+          <div class="console-log" id="persp-log">
+            <div class="log-header">
+              <span>Endpoint Log</span>
+              <span>POST · public/compare · per-actor</span>
+            </div>
+            <div id="persp-log-body">awaiting actor selection</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="col">
+        <div class="map-frame">
+          <div class="map-overlay">
+            <span class="map-label">Perspective Field</span>
+            <span class="map-coord">26 actors · 5 frames</span>
+          </div>
+          <img src="africa-map.png" alt="Africa perspective field map">
+          <div class="map-caption">Geometric perspective inversion across external power lenses</div>
+        </div>
+        <div class="brief">
+          <div class="brief-block">
+            <h3>The Capability</h3>
+            <p>One situation. Run through ten different doctrine prefixes. Five orthogonal frames per run. The geometry shows which frame each actor finds most coherent — without telling ARBITER what the actors should care about.</p>
+          </div>
+          <div class="brief-block">
+            <h3>Divergence Detection</h3>
+            <p>When the gap between top-frame coherence across actors exceeds a threshold, the situation is contested. STABLE means actors converge on interpretation. CRITICAL means they read fundamentally different situations.</p>
+          </div>
+          <div class="brief-block">
+            <h3>Use For</h3>
+            <ul>
+              <li>Briefings to clients with multi-stakeholder exposure.</li>
+              <li>Diplomatic risk modeling for sovereign clients.</li>
+              <li>Workshops — hand a laptop to a delegation, watch the framing flip.</li>
+              <li>Detecting when consensus narrative is breaking down.</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ============================================================== -->
+  <!-- PANE 3: SUB-STATE ACTORS                                      -->
+  <!-- ============================================================== -->
+  <main class="mode-pane" id="pane-actors">
+    <div class="console">
+
+      <section class="col">
+        <header class="col-head">
+          <div class="col-head-l">
+            <span class="col-num">i</span>
+            <div>
+              <div class="col-title">Configure</div>
+              <div class="col-sub">Region · Question · Group set</div>
+            </div>
+          </div>
+        </header>
+        <div class="col-body">
+
+          <div class="region-grid">
+            <button class="region-btn active" data-substate="sahel-armed" onclick="loadSubstateMode('sahel-armed')">
+              <b>Sahel Armed Groups</b>
+              <span>JNIM · ISGS · Dozos · CMA</span>
+            </button>
+            <button class="region-btn" data-substate="drc-east" onclick="loadSubstateMode('drc-east')">
+              <b>Eastern DRC</b>
+              <span>M23 · ADF · CODECO · FDLR</span>
+            </button>
+            <button class="region-btn" data-substate="somalia" onclick="loadSubstateMode('somalia')">
+              <b>Somalia</b>
+              <span>Al-Shabaab · ISS · clan militias</span>
+            </button>
+            <button class="region-btn" data-substate="custom-actors" onclick="loadSubstateMode('custom-actors')">
+              <b>Custom</b>
+              <span>Paste your own actor set</span>
+            </button>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>Analyst Question</span>
+              <span class="meta" id="ss-qmeta">— chars</span>
+            </div>
+            <textarea id="ss-query" style="min-height: 96px"></textarea>
+            <div class="field-hint">
+              Frame around indicators of the behavior being assessed — expansion, consolidation, recruitment, fragmentation, alliance shift.
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>Sub-State Actors</span>
+              <span class="meta" id="ss-cmeta">0 lines</span>
+            </div>
+            <textarea id="ss-actors" style="min-height: 240px; font-size: 11px"></textarea>
+            <div class="field-hint">
+              One actor per line. Actor name — descriptor / region / current posture. Each is scored against the analyst question.
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" onclick="runSubstate()">Rank Actors</button>
+            <button class="btn" onclick="copyCurl('substate')">Copy curl</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="col">
+        <header class="col-head">
+          <div class="col-head-l">
+            <span class="col-num">ii</span>
+            <div>
+              <div class="col-title">Actor Coherence</div>
+              <div class="col-sub">Ranked by alignment with the analyst question</div>
+            </div>
+          </div>
+          <div class="result-status" id="ss-status">
+            <span class="dot" style="background: var(--faint); box-shadow: none; animation: none;"></span>
+            <span>idle</span>
+          </div>
+        </header>
+        <div class="col-body">
+          <div id="ss-results">
+            <div class="results-empty">
+              <b>Sub-state actor ranking.</b>
+              Score militias, factions, ethnic blocs, and informal power structures against the same evidence question. Surface which actor best fits the trajectory being assessed.
+            </div>
+          </div>
+          <div class="console-log" id="ss-log">
+            <div class="log-header">
+              <span>Endpoint Log</span>
+              <span>POST · public/compare · actors</span>
+            </div>
+            <div id="ss-log-body">awaiting actor set</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="col">
+        <div class="map-frame">
+          <div class="map-overlay">
+            <span class="map-label">Sub-State Surface</span>
+            <span class="map-coord">below the state</span>
+          </div>
+          <img src="africa-map.png" alt="Sub-state actor distribution across Africa">
+          <div class="map-caption">Most firms map governments. DefSEC maps below them.</div>
+        </div>
+        <div class="brief">
+          <div class="brief-block">
+            <h3>DefSEC's Specialty</h3>
+            <p><strong style="color: var(--ink);">Sub-state actors are the work.</strong> Militias, factions, ethnic blocs, informal power structures — the entities that actually shape conflict dynamics. Most consultancies look at governments. DefSEC looks below them.</p>
+          </div>
+          <div class="brief-block">
+            <h3>What ARBITER Adds</h3>
+            <ul>
+              <li>Rank N actors against the same analyst question.</li>
+              <li>Surface which actor's profile best fits a trajectory.</li>
+              <li>Compare actor sets across regions on a normalized axis.</li>
+              <li>Re-run hourly as new evidence enters the corpus.</li>
+            </ul>
+          </div>
+          <div class="brief-block">
+            <h3>Boundary</h3>
+            <p>The ranking reflects coherence with the question's vocabulary, not predicted future behavior. Field analysts validate, not the engine.</p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ============================================================== -->
+  <!-- PANE 4: SILENCE QUERY                                         -->
+  <!-- ============================================================== -->
+  <main class="mode-pane" id="pane-silence">
+    <div class="console">
+
+      <section class="col">
+        <header class="col-head">
+          <div class="col-head-l">
+            <span class="col-num">i</span>
+            <div>
+              <div class="col-title">Configure</div>
+              <div class="col-sub">Absence frame · Routine baseline</div>
+            </div>
+          </div>
+        </header>
+        <div class="col-body">
+
+          <div class="region-grid">
+            <button class="region-btn active" data-silence="sahel-silence" onclick="loadSilenceMode('sahel-silence')">
+              <b>Sahel Silence</b>
+              <span>Pre-operation absence pattern</span>
+            </button>
+            <button class="region-btn" data-silence="khartoum-silence" onclick="loadSilenceMode('khartoum-silence')">
+              <b>Khartoum Silence</b>
+              <span>Diplomatic / media gaps</span>
+            </button>
+            <button class="region-btn" data-silence="custom-silence" onclick="loadSilenceMode('custom-silence')">
+              <b>Custom Frame</b>
+              <span>Define your own absence</span>
+            </button>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>Absence Query</span>
+              <span class="meta" id="sil-qmeta">— chars</span>
+            </div>
+            <textarea id="sil-query" style="min-height: 96px"></textarea>
+            <div class="field-hint">
+              Describe the <em>absence</em>. What normally happens that has stopped. The query frames silence as a coherent semantic genus, not as keyword absence.
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>Routine Baseline</span>
+              <span class="meta" id="sil-cmeta">0 lines</span>
+            </div>
+            <textarea id="sil-candidates" style="min-height: 240px; font-size: 11px"></textarea>
+            <div class="field-hint">
+              Each line is a routine activity — described as if normal. ARBITER scores how coherent each is with the absence frame. Under silence query, normal scores low, anomalous absence scores high.
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" onclick="runSilence()">Run Silence Query</button>
+            <button class="btn" onclick="copyCurl('silence')">Copy curl</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="col">
+        <header class="col-head">
+          <div class="col-head-l">
+            <span class="col-num">ii</span>
+            <div>
+              <div class="col-title">Absence Coherence</div>
+              <div class="col-sub">High score = activity most anomalous if absent</div>
+            </div>
+          </div>
+          <div class="result-status" id="sil-status">
+            <span class="dot" style="background: var(--faint); box-shadow: none; animation: none;"></span>
+            <span>idle</span>
+          </div>
+        </header>
+        <div class="col-body">
+          <div id="sil-results">
+            <div class="results-empty">
+              <b>The dog that didn't bark.</b>
+              Most intelligence is signal-present. Silence is signal-expected-but-missing. ARBITER measures coherence between an absence frame and routine activities — the most expected activity is the most anomalous if it disappears.
+            </div>
+          </div>
+          <div class="console-log" id="sil-log">
+            <div class="log-header">
+              <span>Endpoint Log</span>
+              <span>POST · public/compare · silence</span>
+            </div>
+            <div id="sil-log-body">awaiting absence frame</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="col">
+        <div class="map-frame">
+          <div class="map-overlay">
+            <span class="map-label">Negative Space</span>
+            <span class="map-coord">absence detection</span>
+          </div>
+          <img src="africa-map.png" alt="Negative space analysis across the African continent">
+          <div class="map-caption">What is missing is often louder than what is present.</div>
+        </div>
+        <div class="brief">
+          <div class="brief-block">
+            <h3>Why This Matters</h3>
+            <p>Every major strategic surprise involved structured absence. Russian buildup before Ukraine. October 7 preparation. Sahel coups before announcements. Triggers fail when monitoring signals-present and the operation moves to silence.</p>
+          </div>
+          <div class="brief-block">
+            <h3>The Geometry</h3>
+            <p>ARBITER does not match keywords. The query describes a world where normal things have stopped. The candidate that describes the most normal thing is most structurally <em>incoherent</em> with that world — but only if the missing-routine candidate is in the corpus.</p>
+          </div>
+          <div class="brief-block">
+            <h3>The Test</h3>
+            <ul>
+              <li>No absence words in candidates.</li>
+              <li>Routine activity described as if normal.</li>
+              <li>High coherence under silence query = anomalous absence.</li>
+              <li>Low coherence = activity proceeding as expected.</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-block">
+      <div class="footer-label">Engine</div>
+      <div class="footer-text">
+        <strong>ARBITER</strong><br>
+        72-dimensional deterministic semantic coherence engine. 26 MB checkpoint. CPU-only. Air-gap capable. USPTO Provisional 63/812,045.
+      </div>
+    </div>
+    <div class="footer-block">
+      <div class="footer-label">Pilot Partner</div>
+      <div class="footer-text">
+        <strong>DefSEC Analytics Africa</strong><br>
+        Accra, Ghana. Founded 2023. Political and security risk consulting across all 54 African countries.
+      </div>
+    </div>
+    <div class="footer-block">
+      <div class="footer-label">Endpoint</div>
+      <div class="footer-text">
+        <strong>api.arbiter.traut.ai/public/compare</strong><br>
+        Public, rate-limited. Pilot keys for higher throughput available on request.
+      </div>
+    </div>
+    <div class="footer-block">
+      <div class="footer-label">Operator</div>
+      <div class="footer-text">
+        <strong>Actual General Intelligence Inc.</strong><br>
+        Wilmington, DE · La Jolla, CA. SAM.gov registered (CAGE 1A3T7). Federal-ready.
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">ready</div>
+
+<script>
+const API = 'https://api.arbiter.traut.ai/public/compare';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function tickClock() {
+  $('clock').textContent = 'UTC ' + new Date().toISOString().slice(11, 19);
+}
+setInterval(tickClock, 1000); tickClock();
+
+/* =================== MODE TAB SWITCHING =================== */
+const heroContent = {
+  rank: {
+    kicker: 'A Coherence Layer for Open-Source Africa Risk',
+    title: 'Rank what deserves <em>analyst attention</em>, before reading the report.',
+    lede: 'ARBITER does not predict outcomes. It does not replace ground-truth sources. It ranks how coherently each candidate signal, scenario, or sector risk fits the question being asked.',
+    cardLabel: 'Pilot · Sahel · Horn · Copper Belt',
+    cardTitle: 'Three live corpora. One coherence engine.',
+    cardBody: 'Pre-loaded with realistic Sahel OSINT signals, Horn of Africa escalation scenarios, and Copper Belt investment-risk vectors. Edit the query, paste your own corpus, run coherence ranking through the public ARBITER endpoint.'
+  },
+  perspective: {
+    kicker: 'Perspective Shifting · Geometric Doctrine Inversion',
+    title: 'Same situation. <em>Ten lenses.</em> Watch the framing flip.',
+    lede: 'ARBITER fuses each actor\'s doctrine prefix with a neutral situation, then scores five orthogonal frames against the resulting geometry. The ranking exposes which interpretation each actor finds most coherent — without being told what they should care about.',
+    cardLabel: 'PERCEPTOR Pattern · 10 External Powers',
+    cardTitle: 'Doctrine geometry. Divergence detection.',
+    cardBody: 'France, US, China, Russia, UAE, Saudi Arabia, Turkey, Egypt, ECOWAS, AU. Each lens reads the same situation differently. STABLE / ELEVATED / CRITICAL divergence flags when external powers disagree maximally.'
+  },
+  actors: {
+    kicker: 'Sub-State Actor Ranking · DefSEC\'s Specialty',
+    title: 'Most firms map governments. <em>You map below them.</em>',
+    lede: 'Militias, factions, ethnic blocs, informal power structures — the entities that actually shape conflict dynamics. ARBITER ranks N actors against the same analyst question, surfacing which one\'s profile best fits the trajectory being assessed.',
+    cardLabel: 'Sahel · Eastern DRC · Somalia',
+    cardTitle: 'Score the actors. Not the headlines.',
+    cardBody: 'JNIM versus Katiba Macina versus Dozos. M23 versus ADF versus CODECO. Al-Shabaab versus ISS versus clan militias. One question, all actors scored. The first-pass triage your analysts run before reading the field report.'
+  },
+  silence: {
+    kicker: 'Silence Query · The Dog That Didn\'t Bark',
+    title: 'What is <em>conspicuously absent</em> right now?',
+    lede: 'Most intelligence triggers on signal-present. Strategic surprise lives in signal-expected-but-missing. ARBITER measures geometric coherence between an absence frame and routine activities — the most expected routine becomes the most anomalous when it disappears.',
+    cardLabel: 'Negative Space Analysis',
+    cardTitle: 'Detect what is not there.',
+    cardBody: 'No keyword matching. No "absence" or "silence" in candidate text. Pure structural coherence between the absence frame and routine baseline. Validated test: routine activity scores 0.16–0.50 under silence query. Anomalous absence scores 0.60–0.70.'
+  }
+};
+
+function setHero(mode) {
+  const h = heroContent[mode];
+  $('hero-kicker').textContent = h.kicker;
+  $('hero-title').innerHTML = h.title;
+  $('hero-lede').textContent = h.lede;
+  $('hero-card-label').textContent = h.cardLabel;
+  $('hero-card-title').textContent = h.cardTitle;
+  $('hero-card-body').textContent = h.cardBody;
+}
+
+document.querySelectorAll('.mode-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const pane = tab.dataset.pane;
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t === tab));
+    document.querySelectorAll('.mode-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + pane));
+    setHero(pane);
+    toast(pane + ' mode');
+  });
+});
+
+/* =================== PANE 1: COHERENCE RANKING =================== */
+const corpora = {
+  sahel: {
+    label: 'Sahel',
+    coord: '15°N · 5°W',
+    caption: 'Mali · Burkina Faso · Niger · Chad · Mauritania',
+    summary: '<strong style="color: var(--ink);">Sahel.</strong> Mali, Burkina Faso, Niger, Chad, Mauritania. Multi-actor conflict environment with competing jihadist groups, ethnic militias, military regimes, and external power competition. ARBITER ranks daily OSINT for analyst triage.',
+    query: 'Which signals indicate the most coherent escalation toward worsening security conditions in the Sahel over the next thirty days, considering armed group mobilization, civilian protection collapse, and state authority erosion?',
+    candidates: [
+      'JNIM checkpoint expansion in central Mali — armed group taxation along rural supply corridors with intimidation of district administrations and pressure on local governance.',
+      'Ethnic militia mobilization in Burkina Faso — local recruitment spike, cross-border arms flow, and retaliatory village-defense rhetoric across Sahel provinces.',
+      'Wagner-AFRICOM Corps redeployment in Mali — Russian-aligned force restructuring with shift in basing posture and unclear chain of command.',
+      'Gold mine dispute in eastern Burkina Faso — armed group taxation, local protest, foreign operator security withdrawal, and provincial political pressure.',
+      'Border closure between Niger and Libya — disruption to trade corridors, fuel movement, migrant routes, and local market price stability.',
+      'Food price spike across northern Nigeria and southern Niger — transport insecurity, currency pressure, and cereal supply constraint feeding civilian distress.',
+      'Military mutiny rumor in Chadian garrison — unpaid allowances, contested command decisions, and morale deterioration with local mobilization signals.',
+      'Humanitarian convoy delay across Chad-Sudan corridor — insecurity, fuel shortages, and informal checkpoint fees blocking aid access to displaced populations.',
+      'Farmer-herder reprisal threats in central Mali — local radio reports cattle theft retaliation and village-defense mobilization across communal boundaries.',
+      'Urban protest over fuel prices in Niamey — peaceful demonstration with security forces deploying near government buildings, no confirmed clashes.',
+      'Anti-corruption review of defense procurement announced in Bamako — government statement without immediate field implications or operational changes.',
+      'Mauritanian border patrol increase along Mali frontier — additional units deployed to interdict armed group movement and refugee flows.'
+    ]
+  },
+  horn: {
+    label: 'Horn of Africa',
+    coord: '12°N · 42°E',
+    caption: 'Sudan · Ethiopia · Somalia · Eritrea · Djibouti · Kenya',
+    summary: '<strong style="color: var(--ink);">Horn of Africa.</strong> Sudan civil war, Ethiopia-Somalia port dispute, Al-Shabaab insurgency, Eritrean military posture, and competing external patrons. ARBITER ranks escalation scenarios against current diplomatic, military, and humanitarian indicators.',
+    query: 'Across the Horn of Africa over the next ninety days, which escalation scenario is most coherent with current diplomatic posture, military mobilization, humanitarian access deterioration, and external patron alignment?',
+    candidates: [
+      'RSF expansion in Darfur — militia mobilization, arms flows from external patrons, mass displacement, logistics-route control, and governance vacuum across western Sudan.',
+      'SAF counteroffensive on Khartoum-Omdurman axis — force posture shift, external resupply, logistics staging, sustained airpower use, and attempted urban consolidation.',
+      'Humanitarian collapse across Sudan — cereal price spike, displacement surge into Chad and South Sudan, clinic closure, access denial, cholera spread, and donor funding gap.',
+      'Ethiopia-Somalia port dispute escalation — Somaliland recognition friction, naval signaling, regional diplomatic polarization, and Arab League positioning.',
+      'Al-Shabaab offensive in southern Somalia — rural checkpoint expansion, taxation of agricultural districts, targeted attacks on AUSSOM bases, and pressure on federal member states.',
+      'Eritrean incursion into Tigray — border mobilization, unresolved 1998 territorial claims, opaque force posture, and Asmara strategic recalibration.',
+      'External intervention by UAE-Egypt axis — proxy support escalation, port access calculations, Red Sea littoral competition, and Gulf rivalry projection into Sudan.',
+      'Negotiated freeze in Sudan — diplomatic pressure from US-Saudi-UAE quartet, battlefield exhaustion, external patron restraint, and humanitarian corridor bargaining.',
+      'Kenyan border instability with Somalia — Al-Shabaab cross-border raids, refugee pressure on Dadaab, and Mandera county security deterioration.',
+      'Djibouti base competition — US, French, Chinese, Japanese, and Italian military installations under renewed great-power positioning around Bab el-Mandeb.',
+      'Houthi-Sudan supply linkage — alleged Iranian materiel transit through Red Sea ports with implications for SAF-RSF battlefield dynamics.',
+      'African Union mediation breakdown — failed Jeddah platform, IGAD divisions over RSF recognition, and continental institutional credibility erosion.'
+    ]
+  },
+  copper: {
+    label: 'Copper Belt',
+    coord: '12°S · 27°E',
+    caption: 'DRC · Zambia · cobalt and copper investment exposure',
+    summary: '<strong style="color: var(--ink);">Copper Belt.</strong> Democratic Republic of Congo and Zambia. Critical minerals corridor — copper, cobalt, manganese — under Chinese, Western, and Gulf operator competition.',
+    query: 'For a copper and cobalt mining operator with active concessions in the DRC-Zambia copper belt, which operational risk vectors are most coherent with project delay, regulatory friction, energy disruption, community unrest, security exposure, and supply-chain constraint over the next twelve months?',
+    candidates: [
+      'Regulatory uncertainty in Kinshasa — mining code revision, royalty renegotiation, export tax adjustment, contract review, and Tshisekedi second-term political signaling.',
+      'Hydropower shortage on Zambezi system — Kariba water levels, ZESCO load-shedding, smelter production interruption, and diesel substitution cost escalation.',
+      'M23 and FARDC operations in eastern DRC — armed group movement near North Kivu and Ituri concessions, convoy exposure, and road access insecurity for site logistics.',
+      'Customs and rent-seeking friction at Kasumbalesa — unofficial payments, procurement pressure, border delay, and provincial elite capture in Haut-Katanga and Lualaba.',
+      'Lobito Corridor capacity constraints — rail congestion to Angolan port, equipment import friction, and competition with Tanzanian Tazara route capacity.',
+      'Community resettlement dispute — local employment grievances around Kolwezi, artisanal miner conflict, strike risk, and social-license erosion under Glencore and CMOC operations.',
+      'Copper price volatility — LME price swings, financing pressure on junior operators, hedge exposure, and capital allocation uncertainty for greenfield projects.',
+      'Zambian kwacha and forex friction — repatriation limits, BOZ exchange controls, and payment friction with international service providers.',
+      'Chinese operator dominance — CMOC, Zijin, Sinohydro footprint expansion with associated geopolitical positioning around critical mineral access.',
+      'EU CRMA and US IRA compliance pressure — supply chain traceability, ESG disclosure requirements, and downstream offtake conditionality.',
+      'Cobalt artisanal supply integration — child labor exposure, OECD due diligence chain compliance, and reputational risk from informal mine sourcing.',
+      'Lubumbashi airport and rail bottleneck — equipment movement delays, expat rotation friction, and emergency medevac capacity constraints.'
+    ]
+  },
+  custom: {
+    label: 'Custom',
+    coord: '— · —',
+    caption: 'Bring your own corpus',
+    summary: '<strong style="color: var(--ink);">Custom.</strong> Paste any analyst query and candidate set.',
+    query: 'Frame the analyst question here.',
+    candidates: [
+      'Candidate one — headline followed by analyst-grade detail.',
+      'Candidate two — orthogonal vocabulary axis.',
+      'Candidate three — third axis with its own vocabulary cluster.',
+      'Candidate four — fourth axis. Add as many as needed.'
+    ]
+  }
+};
+
+let currentRankMode = 'sahel';
+let currentRankRows = [];
+
+function updateRankMeta() {
+  $('qmeta').textContent = $('query').value.length + ' chars';
+  $('cmeta').textContent = $('candidates').value.split(/\r?\n/).filter(x => x.trim()).length + ' lines';
+}
+$('query').addEventListener('input', updateRankMeta);
+$('candidates').addEventListener('input', updateRankMeta);
+
+function loadRankMode(mode) {
+  currentRankMode = mode;
+  document.querySelectorAll('#pane-rank .region-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  const c = corpora[mode];
+  $('query').value = c.query;
+  $('candidates').value = c.candidates.join('\n');
+  $('map-coord').textContent = c.coord;
+  $('map-caption').textContent = c.caption;
+  $('active-summary').innerHTML = c.summary;
+  $('results').innerHTML = `<div class="results-empty"><b>${c.label} corpus loaded.</b>${c.candidates.length} candidates ready.</div>`;
+  $('log-body').textContent = `corpus: ${c.label} · ${c.candidates.length} candidates · awaiting run`;
+  $('status').innerHTML = `<span class="dot" style="background: var(--faint); box-shadow: none; animation: none;"></span><span>${c.label.toLowerCase()} loaded</span>`;
+  updateRankMeta();
+  toast(c.label.toLowerCase() + ' loaded');
+}
+
+async function compare(query, candidates) {
+  const t0 = performance.now();
+  const res = await fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, candidates })
+  });
+  if (!res.ok) throw new Error('endpoint returned ' + res.status);
+  const data = await res.json();
+  const t1 = performance.now();
+  const rows = Array.isArray(data.all) ? data.all : Array.isArray(data.top) ? data.top : [];
+  if (!rows.length) throw new Error('endpoint returned empty result set');
+  const scoreMap = new Map(rows.map(r => [r.text, Number(r.score)]));
+  const ordered = candidates
+    .map(text => ({ text, score: scoreMap.has(text) ? scoreMap.get(text) : null }))
+    .filter(r => r.score !== null)
+    .sort((a, b) => b.score - a.score);
+  return { rows: ordered, latency: Math.round(t1 - t0), raw: data };
+}
+
+function splitCandidate(text) {
+  const idx = text.indexOf(' — ');
+  if (idx === -1) return [text, ''];
+  return [text.slice(0, idx), text.slice(idx + 3)];
+}
+
+function renderRankResults(rows) {
+  if (!rows.length) {
+    $('results').innerHTML = `<div class="results-empty"><b>No results.</b></div>`;
+    return;
+  }
+  const max = rows[0].score;
+  $('results').innerHTML = rows.map((r, i) => {
+    const [name, detail] = splitCandidate(r.text);
+    const pct = Math.max(4, Math.min(100, (r.score / max) * 100));
+    return `
+      <article class="result-row">
+        <div class="rank-cell">${String(i + 1).padStart(2, '0')}</div>
+        <div>
+          <div class="candidate-name">${esc(name)}</div>
+          ${detail ? `<div class="candidate-detail">${esc(detail)}</div>` : ''}
+          <div class="candidate-bar"><div class="candidate-fill" style="width: ${pct}%"></div></div>
+        </div>
+        <div class="score-cell">${r.score.toFixed(3)}<span class="score-label">coherence</span></div>
+      </article>`;
+  }).join('');
+}
+
+async function runRank() {
+  const query = $('query').value.trim();
+  const candidates = $('candidates').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  if (!query || candidates.length < 2) { toast('add query and ≥2 candidates'); return; }
+
+  $('status').innerHTML = `<span class="dot"></span><span>scoring ${candidates.length}</span>`;
+  $('results').innerHTML = `<div class="results-empty"><b>Scoring ${candidates.length} candidates.</b><div class="loading-bar"></div></div>`;
+  $('log-body').textContent = `POST ${API}\nawaiting...`;
+
+  try {
+    const { rows, latency, raw } = await compare(query, candidates);
+    currentRankRows = rows;
+    renderRankResults(rows);
+    $('status').innerHTML = `<span class="dot"></span><span>complete · ${latency}ms · ${rows.length} ranked</span>`;
+    const top = rows[0];
+    const [topName] = splitCandidate(top.text);
+    $('log-body').textContent =
+      `POST ${API}\nstatus: 200 · latency: ${latency}ms\n` +
+      `candidates: ${candidates.length} · returned: ${rows.length}\n\n` +
+      `--- top ---\n[${top.score.toFixed(4)}] ${topName}\n\n` +
+      `payload: { query, top: [{text, score}], all: [{text, score}] }\n` +
+      `top.length=${(raw.top || []).length} · all.length=${(raw.all || []).length}`;
+    toast(`complete · ${latency}ms`);
+  } catch (err) {
+    $('status').innerHTML = `<span class="dot" style="background: var(--red-2); box-shadow: 0 0 8px var(--red-2);"></span><span>endpoint error</span>`;
+    $('results').innerHTML = `<div class="results-empty"><b>Endpoint unreachable.</b>${esc(err.message)}<br><br>Use Copy curl to verify from terminal.</div>`;
+    $('log-body').textContent = `POST ${API}\nerror: ${err.message}`;
+    toast('endpoint error');
+  }
+}
+
+/* =================== PANE 2: PERSPECTIVE SHIFT =================== */
+const ACTORS = [
+  { id: 'france', name: 'France', tag: 'Sahel doctrine · Françafrique', doctrine: 'French strategic interests, Françafrique legacy, Operation Barkhane experience, francophone diplomatic networks, Wagner displacement concerns, EU Sahel policy lead, Macron Africa speech revision, defense industry exports' },
+  { id: 'us', name: 'United States', tag: 'AFRICOM · counterterrorism', doctrine: 'AFRICOM force posture, counterterrorism focus, great-power competition with China and Russia, security cooperation programs, sanctions toolkit, State Department democracy promotion, Treasury OFAC enforcement, Pentagon partner capacity building' },
+  { id: 'china', name: 'China', tag: 'BRI · resource access', doctrine: 'Belt and Road infrastructure investment, resource extraction agreements, no-conditionality finance, FOCAC commitments, port access expansion, telecom backbone deployment, peacekeeping contribution, debt sustainability narrative defense' },
+  { id: 'russia', name: 'Russia', tag: 'Wagner · deniable force', doctrine: 'Wagner-AFRICOM Corps deniable force projection, African resource extraction concessions, anti-Western counter-narrative, military training contracts, security guarantee provision to junta governments, gold and uranium offtake' },
+  { id: 'uae', name: 'UAE', tag: 'Gulf rivalry · port plays', doctrine: 'DP World port logistics expansion, Sudan RSF backing through Khalifa Haftar Libya conduit, Horn of Africa logistics dominance, food security investment, UAE-Egypt strategic alignment, gold trade hub Dubai' },
+  { id: 'saudi', name: 'Saudi Arabia', tag: 'Red Sea · Sunni alignment', doctrine: 'Red Sea littoral security, Vision 2030 Africa investment, Sunni religious soft power, Houthi containment imperative, Sudan diplomatic mediation through Jeddah platform, agricultural land acquisition' },
+  { id: 'turkey', name: 'Turkey', tag: 'Bayraktar · soft power', doctrine: 'Bayraktar TB2 drone exports, Turkish construction firm penetration, religious soft power through Diyanet, Maarif Foundation school network, Ethiopia diplomatic alignment, Mediterranean energy positioning, AKP Africa strategy' },
+  { id: 'egypt', name: 'Egypt', tag: 'Nile · regional pivot', doctrine: 'Nile water security through GERD diplomacy, Sudan SAF backing, Eastern Mediterranean energy, Red Sea alignment with Saudi Arabia and UAE, Suez Canal economic centrality, military assistance to friendly governments' },
+  { id: 'ecowas', name: 'ECOWAS', tag: 'West African bloc', doctrine: 'West African regional integration, sanctions regime against military regimes, democracy promotion within bloc, AES departure crisis, free movement protocol defense, peacekeeping force capability, regional security architecture' },
+  { id: 'au', name: 'African Union', tag: 'Continental institution', doctrine: 'continental institutional authority, Agenda 2063 implementation, peace and security council coordination, mediation through Panel of the Wise, financial sustainability dependence, AfCFTA trade integration, governance norm enforcement' }
+];
+
+const PERSPECTIVE_AXES = [
+  { id: 'security', label: 'Security & Force Posture', text: 'A theater of military force posture, basing access, security cooperation agreements, and counterterrorism operations.' },
+  { id: 'commercial', label: 'Commercial & Resource', text: 'A landscape of resource concessions, infrastructure investment, port access, and trade corridor positioning.' },
+  { id: 'sovereignty', label: 'Sovereignty & Legitimacy', text: 'A contest of governance authority, regime recognition, constitutional process, and self-determination claims.' },
+  { id: 'rivalry', label: 'Great-Power Rivalry', text: 'A vector of strategic competition, patron displacement, sphere-of-influence contestation, and bloc realignment.' },
+  { id: 'humanitarian', label: 'Humanitarian & Civilian', text: 'A protection problem of civilian populations, displacement flows, food and medical access, and human security collapse.' }
+];
+
+const perspectiveScenarios = {
+  'sahel-coup': {
+    label: 'Sahel Realignment',
+    situation: 'Three Sahel governments under military rule have formed a regional bloc, expelled French and US forces, and signed security cooperation agreements with Russian-aligned providers. Junta governments retain popular legitimacy through anti-Western framing. Border closures with ECOWAS continue. Civilian protection deteriorates across central Mali, eastern Burkina Faso, and the Liptako-Gourma triangle.',
+    selected: ['france', 'us', 'russia', 'china', 'ecowas']
+  },
+  'sudan-rsf': {
+    label: 'Sudan / RSF',
+    situation: 'Sudan civil war between SAF and RSF enters second year. Khartoum and Omdurman remain contested. Darfur largely under RSF control. Mass displacement into Chad and South Sudan continues. Khartoum-based diplomatic missions evacuated. External support flows to both sides through Chad-Libya and Egypt-Saudi corridors. Humanitarian access denied.',
+    selected: ['us', 'uae', 'saudi', 'egypt', 'au']
+  },
+  'red-sea': {
+    label: 'Red Sea Corridor',
+    situation: 'Houthi missile and drone attacks on Red Sea shipping continue. Bab el-Mandeb transit volumes down. Eritrea increases naval presence. Djibouti hosts five great-power military bases. Suez Canal revenue under pressure. Insurance premiums for African Horn ports rising. Houthi-Sudan supply linkage alleged.',
+    selected: ['us', 'china', 'saudi', 'uae', 'egypt']
+  },
+  'copper-corridor': {
+    label: 'Lobito Corridor',
+    situation: 'The Lobito Corridor rail project links DRC copper belt and Zambia mining zones to the Angolan Atlantic coast. US-EU consortium against Chinese-backed Tazara line. Concession negotiations underway with provincial governments. Community consultation processes contested. Critical minerals offtake agreements pending. M23 conflict in eastern DRC adds security uncertainty.',
+    selected: ['us', 'china', 'france', 'uae', 'au']
+  }
+};
+
+let currentScenario = 'sahel-coup';
+let selectedActors = new Set(perspectiveScenarios['sahel-coup'].selected);
+
+function renderActorGrid() {
+  $('actor-grid').innerHTML = ACTORS.map(a => `
+    <button class="actor-chip ${selectedActors.has(a.id) ? 'active' : ''}" data-actor="${a.id}" onclick="toggleActor('${a.id}')">
+      <span>${esc(a.name)}</span>
+      <span class="chip-tag">${esc(a.tag)}</span>
+    </button>
+  `).join('');
+  $('actor-meta').textContent = selectedActors.size + ' selected';
+}
+
+function toggleActor(id) {
+  if (selectedActors.has(id)) selectedActors.delete(id);
+  else selectedActors.add(id);
+  renderActorGrid();
+}
+
+function loadPerspectiveScenario(id) {
+  currentScenario = id;
+  document.querySelectorAll('#pane-perspective .region-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.scenario === id);
+  });
+  const s = perspectiveScenarios[id];
+  $('situation').value = s.situation;
+  $('sit-meta').textContent = s.situation.length + ' chars';
+  selectedActors = new Set(s.selected);
+  renderActorGrid();
+  $('persp-results').innerHTML = `<div class="results-empty"><b>${s.label} loaded.</b>${selectedActors.size} actors selected. Run perspective shift to score five frames per lens.</div>`;
+  $('persp-log-body').textContent = `scenario: ${s.label} · actors: ${selectedActors.size} · awaiting run`;
+  toast(s.label.toLowerCase() + ' loaded');
+}
+
+$('situation').addEventListener('input', () => {
+  $('sit-meta').textContent = $('situation').value.length + ' chars';
+});
+
+async function runPerspective() {
+  const situation = $('situation').value.trim();
+  if (!situation) { toast('add a situation'); return; }
+  if (selectedActors.size < 2) { toast('select ≥2 actors'); return; }
+
+  const actors = ACTORS.filter(a => selectedActors.has(a.id));
+  $('persp-status').innerHTML = `<span class="dot"></span><span>scoring ${actors.length} lenses · 5 frames each</span>`;
+  $('persp-results').innerHTML = `<div class="results-empty"><b>Running ${actors.length} doctrine lenses.</b>${actors.length * 5} candidate evaluations against the public endpoint.<div class="loading-bar"></div></div>`;
+  $('persp-log-body').textContent = `POST ${API} × ${actors.length}\nactors: ${actors.map(a => a.name).join(', ')}\nframes per actor: 5\nawaiting...`;
+
+  const t0 = performance.now();
+  const perActor = [];
+
+  try {
+    for (const actor of actors) {
+      const query = `${actor.doctrine}. Situation: ${situation}`;
+      const candidates = PERSPECTIVE_AXES.map(ax => `As ${actor.name}, ${ax.text}`);
+      const res = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, candidates })
+      });
+      if (!res.ok) throw new Error(`${actor.name}: endpoint ${res.status}`);
+      const data = await res.json();
+      const rows = Array.isArray(data.all) ? data.all : (data.top || []);
+      const scoreMap = new Map(rows.map(r => [r.text, Number(r.score)]));
+      const axes = PERSPECTIVE_AXES.map((ax, i) => ({
+        ...ax,
+        score: scoreMap.get(`As ${actor.name}, ${ax.text}`) || 0
+      })).sort((a, b) => b.score - a.score);
+      perActor.push({ actor, axes });
+    }
+
+    const t1 = performance.now();
+    const latency = Math.round(t1 - t0);
+
+    // Compute divergence: gap between max top-frame score and min top-frame score across actors
+    const topScores = perActor.map(a => a.axes[0].score);
+    const topFrames = perActor.map(a => a.axes[0].id);
+    const gap = Math.max(...topScores) - Math.min(...topScores);
+    const uniqueTopFrames = new Set(topFrames).size;
+
+    let divergenceClass, divergenceLabel, divergenceText;
+    if (uniqueTopFrames >= 4 || gap > 0.20) {
+      divergenceClass = 'critical';
+      divergenceLabel = 'Critical';
+      divergenceText = `Selected actors read fundamentally different situations. Top-frame coherence spans ${gap.toFixed(3)} across ${uniqueTopFrames} distinct frames. This is the geometry of genuine contestation — the situation does not have a shared interpretation.`;
+    } else if (uniqueTopFrames >= 3 || gap > 0.10) {
+      divergenceClass = 'elevated';
+      divergenceLabel = 'Elevated';
+      divergenceText = `Notable divergence in framing. Top-frame coherence spans ${gap.toFixed(3)} across ${uniqueTopFrames} frames. Actors agree on some dimensions but diverge on the dominant interpretation.`;
+    } else {
+      divergenceClass = 'stable';
+      divergenceLabel = 'Stable';
+      divergenceText = `Consensus framing. Top-frame coherence spans only ${gap.toFixed(3)}, with most actors converging on the same dominant interpretation. Low contestation in the geometry.`;
+    }
+
+    let html = `
+      <div class="divergence-banner ${divergenceClass}">
+        <div class="badge">${divergenceLabel}</div>
+        <div class="divergence-text">
+          <h3>Divergence · gap <span class="gap-num">${gap.toFixed(3)}</span></h3>
+          <p>${divergenceText}</p>
+        </div>
+      </div>
+      <div class="perspective-grid">`;
+
+    for (const { actor, axes } of perActor) {
+      html += `
+        <div class="perspective-row">
+          <div class="perspective-head">
+            <div class="perspective-actor">${esc(actor.name)}</div>
+            <div class="perspective-doctrine">${esc(actor.tag)}</div>
+          </div>`;
+      const max = axes[0].score;
+      for (let i = 0; i < axes.length; i++) {
+        const ax = axes[i];
+        const pct = Math.max(4, Math.min(100, (ax.score / max) * 100));
+        html += `
+          <div class="perspective-axis ${i === 0 ? 'top' : ''}">
+            <div class="axis-label">
+              <span>${esc(ax.label)}</span>
+              <div class="axis-bar"><div class="axis-fill" style="width: ${pct}%"></div></div>
+            </div>
+            <div class="axis-score">${ax.score.toFixed(3)}</div>
+          </div>`;
+      }
+      html += `</div>`;
+    }
+    html += `</div>`;
+    $('persp-results').innerHTML = html;
+
+    $('persp-status').innerHTML = `<span class="dot"></span><span>complete · ${latency}ms · ${actors.length} lenses</span>`;
+    $('persp-log-body').textContent =
+      `POST ${API} × ${actors.length}\n` +
+      `total latency: ${latency}ms\n` +
+      `actors: ${actors.map(a => a.name).join(', ')}\n` +
+      `frames per actor: 5\n` +
+      `divergence gap: ${gap.toFixed(4)} (${divergenceLabel})\n` +
+      `unique top frames: ${uniqueTopFrames}\n\n` +
+      perActor.map(a => `${a.actor.name.padEnd(16)} → ${a.axes[0].label.padEnd(28)} ${a.axes[0].score.toFixed(3)}`).join('\n');
+    toast(`perspective complete · ${divergenceLabel.toLowerCase()}`);
+  } catch (err) {
+    $('persp-status').innerHTML = `<span class="dot" style="background: var(--red-2); box-shadow: 0 0 8px var(--red-2);"></span><span>endpoint error</span>`;
+    $('persp-results').innerHTML = `<div class="results-empty"><b>Endpoint error.</b>${esc(err.message)}</div>`;
+    $('persp-log-body').textContent = `POST ${API}\nerror: ${err.message}`;
+    toast('endpoint error');
+  }
+}
+
+/* =================== PANE 3: SUB-STATE ACTORS =================== */
+const substateCorpora = {
+  'sahel-armed': {
+    label: 'Sahel Armed Groups',
+    query: 'Which armed group in the Sahel is most coherent with sustained territorial expansion, civilian taxation, and capacity to displace state authority across rural districts over the next ninety days?',
+    actors: [
+      'JNIM (Jamaat Nusrat al-Islam wal Muslimeen) — Al-Qaeda affiliate operating across Mali, Burkina Faso, and Niger; Iyad Ag Ghaly leadership; rural taxation networks; school closure coercion; checkpoint governance.',
+      'Islamic State Sahel Province (ISGS) — territorial control across Liptako-Gourma triangle; rivalry and occasional clashes with JNIM; cross-border movement Niger-Mali-Burkina Faso; targeted assassination of village leaders.',
+      'Katiba Macina — JNIM subgroup under Amadou Koufa; Fulani recruitment base in central Mali; Mopti and Ségou rural penetration; ethnic mobilization framing.',
+      'Dozo militias — traditional hunter brotherhoods reactivated as ethnic self-defense; pro-government in Mali, autonomous in Burkina Faso; communal violence with Fulani populations.',
+      'Volunteers for the Defense of the Homeland (VDP) — Burkinabé state-armed civilian militia; uneven training; high casualties; communal vendetta dynamics with Fulani villages.',
+      'CMA (Coordination of Azawad Movements) — northern Mali Tuareg coalition; 2015 Algiers Accord signatory; relations with Bamako collapsed 2023-2024; Kidal control contested.',
+      'GATIA — Tuareg-Arab pro-government militia in northern Mali; Imghad Tuareg base; cooperation with FAMa varies by commander; Wagner-aligned in some operations.',
+      'Boko Haram (Lake Chad faction) — Bakura-led remnant; cross-border raids Cameroon-Chad-Niger; reduced from peak but persistent in Lake Chad islands.',
+      'ISWAP (Islamic State West Africa Province) — Lake Chad and northeast Nigeria; technocratic governance model; territorial control; oil-revenue extraction allegations.',
+      'Wagner-AFRICOM Corps — Russian-aligned private military formation; reduced from Wagner peak; basing in Bamako, Ouagadougou; gold concession protection role.',
+      'Ansaru — splinter from Boko Haram; northwestern Nigeria; kidnapping economy; reactivated 2024.',
+      'Lakurawa — emerging armed group northwestern Nigeria-Niger border; bandit-jihadist hybrid framing.'
+    ]
+  },
+  'drc-east': {
+    label: 'Eastern DRC',
+    query: 'In eastern DRC across North Kivu, South Kivu, Ituri, and Tanganyika provinces, which armed group is most coherent with sustained operational tempo, territorial control, and capacity to disrupt mining concession operations over the next six months?',
+    actors: [
+      'M23 (Mouvement du 23 Mars) — Tutsi-majority rebellion; Rwandan support widely documented; Goma corridor offensive; control of mining-adjacent territory in North Kivu.',
+      'ADF (Allied Democratic Forces) — Ugandan-origin insurgency now Islamic State-affiliated; civilian massacre pattern; Beni-Lubero zone; cross-border into Uganda.',
+      'CODECO (Cooperative for the Development of Congo) — Lendu militia in Ituri; ethnic violence with Hema; gold mine area operations; multiple competing factions.',
+      'FDLR (Democratic Forces for the Liberation of Rwanda) — Hutu militia; 1994 genocide remnants; declining in size; focus of Rwandan military operations.',
+      'Wazalendo coalition — DRC-aligned community defense formations against M23; Mai-Mai groups loosely federated; uneven discipline; FARDC coordination.',
+      'Mai-Mai Yakutumba — South Kivu lakeside militia; Bembe ethnic base; Lake Tanganyika area; mining and fisheries extortion.',
+      'Twirwaneho — Banyamulenge self-defense formation in South Kivu; high-altitude Hauts Plateaux; ethnic protection framing.',
+      'Raia Mutomboki — fragmented Mai-Mai network across Shabunda and Walikale; multiple commanders; gold and coltan area operations.',
+      'FARDC (Congolese Armed Forces) — state forces with significant cohesion challenges; mixed performance against M23; command-level rotation friction.',
+      'Burundian forces (operational presence) — deployed in eastern DRC against RED-Tabara and other groups; basing arrangements with FARDC.',
+      'Rwandan Defense Force — denied but extensively documented presence supporting M23 operations.',
+      'Local artisanal mining cooperatives — non-armed but politically organized; alliance shifts with armed groups; concession friction.'
+    ]
+  },
+  'somalia': {
+    label: 'Somalia',
+    query: 'Across federal Somalia, federal member states, and Somaliland, which armed actor is most coherent with sustained ability to interdict supply corridors, contest district capitals, and displace federal authority over the next ninety days?',
+    actors: [
+      'Al-Shabaab — Al-Qaeda affiliate; rural southern and central Somalia control; urban attack capacity in Mogadishu; taxation infrastructure; clan recruitment depth.',
+      'Islamic State Somalia (ISS) — Puntland-based remnant; Bari region mountain bases; smaller than Al-Shabaab but persistent; international financing role for IS network.',
+      'AUSSOM (African Union Support and Stabilization Mission) — successor to ATMIS; Uganda, Kenya, Ethiopia, Djibouti, Burundi contributors; operational tempo questions.',
+      'Somali National Army (SNA) — federal forces under Hassan Sheikh Mohamud; uneven capacity; clan composition tensions; offensive operations in HirShabelle and Galmudug.',
+      'Macawisley — clan militia mobilization in HirShabelle and Galmudug; Hawiye sub-clan base; alliance with SNA against Al-Shabaab; localized governance.',
+      'Puntland Maritime Police Force — semi-autonomous Puntland security forces; counter-piracy origin; ISS pressure; UAE training history.',
+      'Jubaland forces — Madobe-led federal member state forces; Kismayo control; Kenya defense relationship; SNA tensions.',
+      'Somaliland Armed Forces — northern self-declared state forces; territorial control over claimed Somaliland; Las Anod conflict pressure; Ethiopia recognition negotiation.',
+      'SSC-Khaatumo militia — Dhulbahante clan formation contesting Somaliland authority over Las Anod; federal Somalia recognition.',
+      'Al-Shabaab Amniyat — internal security and intelligence wing; targeted assassination capacity; operates in Mogadishu and federal capitals.',
+      'Hizbul Islam fragments — historic Al-Shabaab rival now largely absorbed; some splinter activity in Galguduud.',
+      'Local clan elders councils — non-armed but politically decisive; alliance shifts shape territorial outcomes; reconciliation broker role.'
+    ]
+  },
+  'custom-actors': {
+    label: 'Custom',
+    query: 'Frame the analyst question about sub-state actor behavior here.',
+    actors: [
+      'Actor one — descriptor, region, current posture.',
+      'Actor two — descriptor, region, current posture.',
+      'Actor three — descriptor, region, current posture.'
+    ]
+  }
+};
+
+let currentSubstateMode = 'sahel-armed';
+let currentSubstateRows = [];
+
+function updateSubstateMeta() {
+  $('ss-qmeta').textContent = $('ss-query').value.length + ' chars';
+  $('ss-cmeta').textContent = $('ss-actors').value.split(/\r?\n/).filter(x => x.trim()).length + ' lines';
+}
+$('ss-query').addEventListener('input', updateSubstateMeta);
+$('ss-actors').addEventListener('input', updateSubstateMeta);
+
+function loadSubstateMode(mode) {
+  currentSubstateMode = mode;
+  document.querySelectorAll('#pane-actors .region-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.substate === mode);
+  });
+  const c = substateCorpora[mode];
+  $('ss-query').value = c.query;
+  $('ss-actors').value = c.actors.join('\n');
+  $('ss-results').innerHTML = `<div class="results-empty"><b>${c.label} actor set loaded.</b>${c.actors.length} actors ready. Press <em>Rank Actors</em>.</div>`;
+  $('ss-log-body').textContent = `corpus: ${c.label} · ${c.actors.length} actors · awaiting run`;
+  $('ss-status').innerHTML = `<span class="dot" style="background: var(--faint); box-shadow: none; animation: none;"></span><span>${c.label.toLowerCase()} loaded</span>`;
+  updateSubstateMeta();
+  toast(c.label.toLowerCase() + ' loaded');
+}
+
+async function runSubstate() {
+  const query = $('ss-query').value.trim();
+  const candidates = $('ss-actors').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  if (!query || candidates.length < 2) { toast('add query and ≥2 actors'); return; }
+
+  $('ss-status').innerHTML = `<span class="dot"></span><span>scoring ${candidates.length} actors</span>`;
+  $('ss-results').innerHTML = `<div class="results-empty"><b>Scoring ${candidates.length} sub-state actors.</b><div class="loading-bar"></div></div>`;
+  $('ss-log-body').textContent = `POST ${API}\nawaiting...`;
+
+  try {
+    const { rows, latency } = await compare(query, candidates);
+    currentSubstateRows = rows;
+    if (!rows.length) {
+      $('ss-results').innerHTML = `<div class="results-empty"><b>No results.</b></div>`;
+      return;
+    }
+    const max = rows[0].score;
+    $('ss-results').innerHTML = rows.map((r, i) => {
+      const [name, detail] = splitCandidate(r.text);
+      const pct = Math.max(4, Math.min(100, (r.score / max) * 100));
+      return `
+        <article class="result-row">
+          <div class="rank-cell">${String(i + 1).padStart(2, '0')}</div>
+          <div>
+            <div class="candidate-name">${esc(name)}</div>
+            ${detail ? `<div class="candidate-detail">${esc(detail)}</div>` : ''}
+            <div class="candidate-bar"><div class="candidate-fill" style="width: ${pct}%"></div></div>
+          </div>
+          <div class="score-cell">${r.score.toFixed(3)}<span class="score-label">coherence</span></div>
+        </article>`;
+    }).join('');
+    $('ss-status').innerHTML = `<span class="dot"></span><span>complete · ${latency}ms · ${rows.length} ranked</span>`;
+    const [topName] = splitCandidate(rows[0].text);
+    $('ss-log-body').textContent =
+      `POST ${API}\nstatus: 200 · latency: ${latency}ms\n` +
+      `actors: ${candidates.length} · ranked: ${rows.length}\n\n` +
+      `--- top actor ---\n[${rows[0].score.toFixed(4)}] ${topName}`;
+    toast(`actors ranked · ${latency}ms`);
+  } catch (err) {
+    $('ss-status').innerHTML = `<span class="dot" style="background: var(--red-2); box-shadow: 0 0 8px var(--red-2);"></span><span>endpoint error</span>`;
+    $('ss-results').innerHTML = `<div class="results-empty"><b>Endpoint error.</b>${esc(err.message)}</div>`;
+    $('ss-log-body').textContent = `POST ${API}\nerror: ${err.message}`;
+    toast('endpoint error');
+  }
+}
+
+/* =================== PANE 4: SILENCE QUERY =================== */
+const silenceCorpora = {
+  'sahel-silence': {
+    label: 'Sahel Silence',
+    query: 'What is conspicuously absent? What normally happens that has stopped? What voices have gone quiet? What data has gaps? What routines have broken? The silence before an operation — what is NOT happening that should be?',
+    candidates: [
+      'JNIM Telegram channels posted three propaganda videos this week as is normal weekly cadence.',
+      'Wagner-AFRICOM Corps deployment patterns visible on commercial satellite imagery follow expected garrison rotation.',
+      'Junta government press conferences in Bamako, Ouagadougou, and Niamey continued on regular weekly schedule.',
+      'Local radio stations in Mopti and Gao broadcast their normal evening political commentary programs.',
+      'Foreign embassy social media in Sahel capitals posted standard diplomatic event coverage.',
+      'Cross-border fuel smuggling activity along Niger-Libya frontier continues at observed seasonal volumes.',
+      'NGO weekly situation reports from Ouagadougou and Niamey were published on schedule with normal field updates.',
+      'Russian state media Africa coverage included expected weekly commentary on Sahel security situation.',
+      'Mauritanian and Algerian government statements on regional security matters continued at normal cadence.',
+      'Gold trade volumes through Bamako and Niamey markets remain within expected weekly fluctuation bands.',
+      'Tuareg community social media discussion of Kidal situation continues at normal volume.',
+      'Local imam and clerical statements in central Mali sermons continued addressing usual community matters.'
+    ]
+  },
+  'khartoum-silence': {
+    label: 'Khartoum Silence',
+    query: 'What is conspicuously absent in the Sudan diplomatic and information environment? What normally happens that has stopped? What channels have gone dark? What patterns have broken? The silence that precedes a major shift — what is NOT happening that should be?',
+    candidates: [
+      'RSF social media accounts posted regular Hemedti video addresses on weekly schedule.',
+      'SAF military communiques released from Port Sudan continued at expected daily frequency.',
+      'UAE foreign ministry statements on Sudan situation included expected diplomatic positioning.',
+      'Egyptian state media coverage of Sudan situation continued with normal editorial framing.',
+      'IGAD secretariat statements on Sudan crisis released on expected meeting cadence.',
+      'Saudi Arabia Jeddah platform readouts continued reporting on facilitation efforts.',
+      'Wagner-affiliated Telegram channels posted normal commentary on Sudan situation.',
+      'UN OCHA situation reports from Port Sudan continued weekly publication with field updates.',
+      'Arab League Khartoum-related statements continued at expected diplomatic cadence.',
+      'Sudan diaspora media in Cairo and Nairobi maintained normal commentary volume.',
+      'AU Peace and Security Council Sudan briefings continued on scheduled rotation.',
+      'Western embassies in evacuated Khartoum continued issuing periodic citizen advisories from regional backup posts.'
+    ]
+  },
+  'custom-silence': {
+    label: 'Custom Silence',
+    query: 'Describe the absence. What normally happens that has stopped. What voices have gone quiet.',
+    candidates: [
+      'Routine activity one — described as normally occurring, no absence language.',
+      'Routine activity two — described as proceeding on expected schedule.',
+      'Routine activity three — normal cadence, expected behavior.',
+      'Routine activity four — typical pattern, no anomaly described.'
+    ]
+  }
+};
+
+let currentSilenceMode = 'sahel-silence';
+
+function updateSilenceMeta() {
+  $('sil-qmeta').textContent = $('sil-query').value.length + ' chars';
+  $('sil-cmeta').textContent = $('sil-candidates').value.split(/\r?\n/).filter(x => x.trim()).length + ' lines';
+}
+$('sil-query').addEventListener('input', updateSilenceMeta);
+$('sil-candidates').addEventListener('input', updateSilenceMeta);
+
+function loadSilenceMode(mode) {
+  currentSilenceMode = mode;
+  document.querySelectorAll('#pane-silence .region-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.silence === mode);
+  });
+  const c = silenceCorpora[mode];
+  $('sil-query').value = c.query;
+  $('sil-candidates').value = c.candidates.join('\n');
+  $('sil-results').innerHTML = `<div class="results-empty"><b>${c.label} loaded.</b>${c.candidates.length} routine activities. Press <em>Run Silence Query</em>. <br><br>High score = activity most anomalous if it stopped. Low score = activity proceeding as expected under absence frame.</div>`;
+  $('sil-log-body').textContent = `corpus: ${c.label} · ${c.candidates.length} routines · awaiting run`;
+  $('sil-status').innerHTML = `<span class="dot" style="background: var(--faint); box-shadow: none; animation: none;"></span><span>${c.label.toLowerCase()} loaded</span>`;
+  updateSilenceMeta();
+  toast(c.label.toLowerCase() + ' loaded');
+}
+
+async function runSilence() {
+  const query = $('sil-query').value.trim();
+  const candidates = $('sil-candidates').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  if (!query || candidates.length < 2) { toast('add absence query and ≥2 routines'); return; }
+
+  $('sil-status').innerHTML = `<span class="dot"></span><span>scoring ${candidates.length} routines</span>`;
+  $('sil-results').innerHTML = `<div class="results-empty"><b>Measuring coherence between absence frame and routine baseline.</b><div class="loading-bar"></div></div>`;
+  $('sil-log-body').textContent = `POST ${API}\nawaiting...`;
+
+  try {
+    const { rows, latency } = await compare(query, candidates);
+    if (!rows.length) {
+      $('sil-results').innerHTML = `<div class="results-empty"><b>No results.</b></div>`;
+      return;
+    }
+    const max = rows[0].score;
+    $('sil-results').innerHTML = rows.map((r, i) => {
+      const [name, detail] = splitCandidate(r.text);
+      const pct = Math.max(4, Math.min(100, (r.score / max) * 100));
+      const badge = i === 0 ? 'highest absence-coherence — most anomalous if stopped'
+                  : i === rows.length - 1 ? 'lowest absence-coherence — proceeding as expected'
+                  : null;
+      return `
+        <article class="result-row">
+          <div class="rank-cell">${String(i + 1).padStart(2, '0')}</div>
+          <div>
+            <div class="candidate-name">${esc(name)}</div>
+            ${detail ? `<div class="candidate-detail">${esc(detail)}</div>` : ''}
+            ${badge ? `<div class="candidate-detail" style="color: var(--gold-2); margin-top: 4px;">${esc(badge)}</div>` : ''}
+            <div class="candidate-bar"><div class="candidate-fill" style="width: ${pct}%"></div></div>
+          </div>
+          <div class="score-cell">${r.score.toFixed(3)}<span class="score-label">absence</span></div>
+        </article>`;
+    }).join('');
+    $('sil-status').innerHTML = `<span class="dot"></span><span>complete · ${latency}ms · ${rows.length} scored</span>`;
+    const high = rows[0], low = rows[rows.length - 1];
+    const spread = (high.score - low.score).toFixed(3);
+    $('sil-log-body').textContent =
+      `POST ${API}\nstatus: 200 · latency: ${latency}ms\n` +
+      `routines: ${candidates.length} · scored: ${rows.length}\n` +
+      `absence-coherence spread: ${spread}\n\n` +
+      `--- highest absence-coherence ---\n[${high.score.toFixed(4)}] ${splitCandidate(high.text)[0]}\n\n` +
+      `--- lowest (proceeding as expected) ---\n[${low.score.toFixed(4)}] ${splitCandidate(low.text)[0]}\n\n` +
+      `Note: no "absence" or "silence" vocabulary in candidates. The geometry detects structural coherence between the absence frame and routine descriptions.`;
+    toast(`silence query complete · ${latency}ms`);
+  } catch (err) {
+    $('sil-status').innerHTML = `<span class="dot" style="background: var(--red-2); box-shadow: 0 0 8px var(--red-2);"></span><span>endpoint error</span>`;
+    $('sil-results').innerHTML = `<div class="results-empty"><b>Endpoint error.</b>${esc(err.message)}</div>`;
+    $('sil-log-body').textContent = `POST ${API}\nerror: ${err.message}`;
+    toast('endpoint error');
+  }
+}
+
+/* =================== UTILITIES =================== */
+function copyCurl(mode) {
+  let query, candidates;
+  if (mode === 'rank') {
+    query = $('query').value.trim();
+    candidates = $('candidates').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  } else if (mode === 'perspective') {
+    query = $('situation').value.trim();
+    candidates = PERSPECTIVE_AXES.map(ax => ax.text);
+  } else if (mode === 'substate') {
+    query = $('ss-query').value.trim();
+    candidates = $('ss-actors').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  } else if (mode === 'silence') {
+    query = $('sil-query').value.trim();
+    candidates = $('sil-candidates').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  }
+  const payload = JSON.stringify({ query, candidates }, null, 2);
+  const cmd = `curl -s -X POST ${API} \\\n  -H "Content-Type: application/json" \\\n  -d '${payload.replace(/'/g, "'\\''")}' \\\n  | jq '.all | sort_by(-.score) | .[] | {coherence: .score, candidate: .text}'`;
+  navigator.clipboard.writeText(cmd).then(() => toast('curl copied'));
+}
+
+function downloadCSV() {
+  if (!currentRankRows.length) { toast('run a ranking first'); return; }
+  const header = 'rank,coherence,candidate\n';
+  const body = currentRankRows.map((r, i) =>
+    `${i + 1},${r.score.toFixed(6)},"${r.text.replace(/"/g, '""')}"`
+  ).join('\n');
+  const blob = new Blob([header + body], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `arbiter-africa-${currentRankMode}-${Date.now()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('csv exported');
+}
+
+/* =================== INIT =================== */
+loadRankMode('sahel');
+renderActorGrid();
+loadPerspectiveScenario('sahel-coup');
+loadSubstateMode('sahel-armed');
+loadSilenceMode('sahel-silence');
+</script>
+
+</body>
+</html>
